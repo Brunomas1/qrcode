@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="{{ get_locale().language }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ _('Gerador de QR Code') }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+
+    <header>
+        <div class="theme-switcher" id="theme-switcher" title="{{ _('Alterar tema') }}"></div>
+    </header>
+
+    <div class="main-container-wrapper">
+        <div class="main-container">
+            <div class="qr-code-container">
+                <h2>{{ _('QR Code') }}</h2>
+                <div class="qr-code-box">
+                    {% if qr_code_data %}
+                        <img src="data:image/png;base64,{{ qr_code_data }}" alt="QR Code Gerado">
+                    {% else %}
+                        <div class="placeholder-text">{{ _('O QR Code aparecerá aqui') }}</div>
+                    {% endif %}
+                </div>
+                {% if qr_code_data %}
+                    <a class="download-button" href="data:image/png;base64,{{ qr_code_data }}" download="qrcode.png">
+                        {{ _('Baixar QR Code') }}
+                    </a>
+                {% endif %}
+            </div>
+
+            <div class="controls-container">
+                
+                <div class="tabs">
+                    <button class="tab-button active" onclick="showForm('text')">{{ _('Texto / Link') }}</button>
+                    <button class="tab-button" onclick="showForm('wifi')">{{ _('Wi-Fi') }}</button>
+                    <button class="tab-button" onclick="showForm('image')">{{ _('Imagem Temporária') }}</button>
+                </div>
+
+                <form id="form-text" class="form-content active" method="POST" action="{{ url_for('gerar') }}">
+                    <input type="hidden" name="mode" value="text">
+                    <label for="text-data">{{ _('Digite o texto ou URL:') }}</label>
+                    <textarea name="data" id="text-data" rows="4" placeholder="https://seusite.com" required></textarea>
+                    <button type="submit">{{ _('Gerar QR Code') }}</button>
+                </form>
+
+                <form id="form-wifi" class="form-content" method="POST" action="{{ url_for('gerar') }}">
+                    <input type="hidden" name="mode" value="wifi">
+                    <label for="ssid">{{ _('Nome da Rede (SSID):') }}</label>
+                    <input type="text" id="ssid" name="ssid" required>
+                    
+                    <label for="password">{{ _('Senha:') }}</label>
+                    <input type="password" id="password" name="password">
+
+                    <label for="security">{{ _('Tipo de Segurança:') }}</label>
+                    <select id="security" name="security">
+                        <option value="WPA">{{ _('WPA/WPA2') }}</option>
+                        <option value="WEP">{{ _('WEP') }}</option>
+                        <option value="nopass">{{ _('Sem Senha') }}</option>
+                    </select>
+                    <button type="submit">{{ _('Gerar QR Code') }}</button>
+                </form>
+
+                <form id="form-image" class="form-content" method="POST" action="{{ url_for('gerar') }}" enctype="multipart/form-data">
+                    <input type="hidden" name="mode" value="image">
+                    <label for="image-file">{{ _('Enviar Imagem (max 2MB):') }}</label>
+                    <p class="info">{{ _('A imagem será apagada em 10 minutos automaticamente.') }}</p>
+                    <input type="file" id="image-file" name="image" accept="image/png, image/jpeg, image/gif" required>
+                    <button type="submit">{{ _('Gerar QR Code') }}</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>{{ _('Desenvolvido por Bruno Monteiro') }}</p>
+        <div class="social-icons">
+            <a href="https://github.com/Brunomas1" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>
+            </a>
+            <a href="https://www.linkedin.com/in/bruno-monteiro-de-andrade-silva-16bb70355/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"></path></svg>
+            </a>
+        </div>
+    </footer>
+
+    <script>
+        function showForm(formName) { document.querySelectorAll('.form-content').forEach(form => form.classList.remove('active')); document.querySelectorAll('.tab-button').forEach(button => button.classList.remove('active')); document.getElementById(`form-${formName}`).classList.add('active'); event.currentTarget.classList.add('active'); }
+        const themeSwitcher = document.getElementById('theme-switcher'); const body = document.body; const sunIcon = '☀️'; const moonIcon = '🌙'; function applyTheme(theme) { if (theme === 'dark') { body.classList.add('dark-mode'); themeSwitcher.innerHTML = sunIcon; localStorage.setItem('theme', 'dark'); } else { body.classList.remove('dark-mode'); themeSwitcher.innerHTML = moonIcon; localStorage.setItem('theme', 'light'); } }
+        themeSwitcher.addEventListener('click', () => { const currentTheme = localStorage.getItem('theme') || 'light'; applyTheme(currentTheme === 'light' ? 'dark' : 'light'); });
+        const savedTheme = localStorage.getItem('theme'); const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches; if (savedTheme) { applyTheme(savedTheme); } else if (prefersDark) { applyTheme('dark'); } else { applyTheme('light'); }
+        {% if error_message %} window.onload = function() { alert('{{ error_message }}'); }; {% endif %}
+    </script>
+</body>
+</html>

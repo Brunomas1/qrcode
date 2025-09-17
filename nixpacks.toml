@@ -1,0 +1,21 @@
+[phases.setup]
+nixPkgs = ['python39', 'python39.pkgs.pip', 'python39.pkgs.python-dotenv']
+
+[phases.install]
+cmds = ["pip install -r requirements.txt"]
+
+[start]
+cmd = "gunicorn --bind :$PORT app:app"
+
+[build.args]
+PYTHON_VERSION = "3.9"
+
+[build.environment]
+FLASK_APP = "app.py"
+FLASK_ENV = "production"
+PYTHONUNBUFFERED = "true"
+PYTHONPATH = "."
+
+[build.nixpacks]
+provider = "python"
+python-version = "3.9"

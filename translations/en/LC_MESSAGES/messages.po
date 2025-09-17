@@ -1,0 +1,96 @@
+# English translations for PROJECT.
+# Copyright (C) 2025 ORGANIZATION
+# This file is distributed under the same license as the PROJECT project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2025.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PROJECT VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2025-09-17 08:00-0300\n"
+"PO-Revision-Date: 2025-09-17 08:00-0300\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: en <LL@li.org>\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.17.0\n"
+
+msgid "Gerador Avançado de QR Code"
+msgstr "Advanced QR Code Generator"
+
+msgid "Seu QR Code"
+msgstr "Your QR Code"
+
+msgid "O QR Code aparecerá aqui"
+msgstr "The QR Code will appear here"
+
+msgid "Baixar QR Code"
+msgstr "Download QR Code"
+
+msgid "Alterar tema"
+msgstr "Change theme"
+
+msgid "Gerador de QR Code"
+msgstr "QR Code Generator"
+
+msgid "Texto / Link"
+msgstr "Text / Link"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "Imagem Temporária"
+msgstr "Temporary Image"
+
+msgid "Digite o texto ou URL:"
+msgstr "Enter text or URL:"
+
+msgid "Gerar QR Code"
+msgstr "Generate QR Code"
+
+msgid "Nome da Rede (SSID):"
+msgstr "Network Name (SSID):"
+
+msgid "Senha:"
+msgstr "Password:"
+
+msgid "Tipo de Segurança:"
+msgstr "Security Type:"
+
+msgid "WPA/WPA2"
+msgstr "WPA/WPA2"
+
+msgid "WEP"
+msgstr "WEP"
+
+msgid "Sem Senha"
+msgstr "No Password"
+
+msgid "Gerar QR Code de Wi-Fi"
+msgstr "Generate Wi-Fi QR Code"
+
+msgid "Enviar Imagem (max 2MB):"
+msgstr "Upload Image (max 2MB):"
+
+msgid "A imagem será hospedada por 1 hora e depois apagada."
+msgstr "The image will be hosted for 1 hour and then deleted."
+
+msgid "Gerar QR Code da Imagem"
+msgstr "Generate Image QR Code"
+
+msgid "Por favor, insira um texto ou URL."
+msgstr "Please enter a text or URL."
+
+msgid "O nome da rede (SSID) é obrigatório."
+msgstr "The network name (SSID) is required."
+
+msgid "Nenhum arquivo selecionado. Por favor, escolha uma imagem."
+msgstr "No file selected. Please choose an image."
+
+msgid "Formato de imagem não suportado. Use JPEG, PNG, GIF."
+msgstr "Image format not supported. Use JPEG, PNG, GIF."
+
+msgid "O arquivo enviado não é uma imagem válida."
+msgstr "The uploaded file is not a valid image."
